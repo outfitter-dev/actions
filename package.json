@@ -1,38 +1,16 @@
 {
   "name": "@outfitter/actions",
   "version": "0.1.0",
-  "description": "Zero-config CI workflows for Outfitter projects",
+  "description": "Shared GitHub Actions for Outfitter projects (Belay retired 2026-12-19)",
   "type": "module",
   "workspaces": [
-    "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "detect": "bun run tools/detector.ts",
-    "risk": "bun run tools/risk-calculator.ts",
-    "validate": "bun run tools/validate-config.ts",
-    "generate-events": "bun run tools/generate-events.ts",
-    "cache-gen": "bun run tools/cache-key-gen.ts",
-    "webhook-server": "bun run tools/webhook-server.ts",
     "test": "bun test",
-    "test:detector": "bun test tools/detector.test.ts",
-    "test:risk": "bun test tools/risk-calculator.test.ts",
-    "bench": "bun test --only bench",
     "type-check": "tsc --noEmit",
     "lint": "biome check .",
-    "format": "biome format --write .",
-    "act:setup": "bun run tools/act-run.ts setup",
-    "act:list": "bun run tools/act-run.ts list",
-    "act:minimal": "bun run tools/act-run.ts run minimal-risk minimal",
-    "act:essential": "bun run tools/act-run.ts run essential-risk essential",
-    "act:full": "bun run tools/act-run.ts run full-risk full",
-    "act:merge": "bun run tools/act-run.ts run merge-queue full"
-  },
-  "bin": {
-    "act-local": "tools/act-run.ts"
-  },
-  "scriptsExtra": {
-    "note": "---"
+    "format": "biome format --write ."
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
@@ -44,7 +22,6 @@
     "ci",
     "github-actions",
     "workflow",
-    "belay",
     "outfitter"
   ],
   "author": "Outfitter",
@@ -52,8 +29,5 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/outfitter-dev/actions"
-  },
-  "dependencies": {
-    "@iarna/toml": "^2.2.5"
   }
 }
